@@ -1,0 +1,41 @@
+{
+  "name": "@workspace/db",
+  "version": "1.0.0",
+  "description": "Centralized Prisma 8 schema and reusable database client for Cartify",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc && cp src/prisma/contract.json dist/prisma/contract.json",
+    "typecheck": "tsc --noEmit",
+    "db:emit": "prisma contract emit",
+    "db:push": "prisma db init",
+    "db:status": "prisma migration status"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "prisma": "8.0.0-rc.42",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/pg": "^8.23.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "temporal-polyfill": "^1.0.9"
+  }
+}
