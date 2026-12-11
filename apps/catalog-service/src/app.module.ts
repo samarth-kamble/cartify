@@ -6,6 +6,7 @@ import { CatalogController } from './catalog/catalog.controller';
 import { CatalogService } from './catalog/catalog.service';
 import { HealthController } from './health/health.controller';
 import { PrismaModule } from './prisma/prisma.module';
+import { StorageModule } from './storage/storage.module';
 
 @Module({
   imports: [
@@ -14,6 +15,7 @@ import { PrismaModule } from './prisma/prisma.module';
       envFilePath: ['../../.env', '.env'],
     }),
     PrismaModule,
+    StorageModule,
   ],
   controllers: [AppController, HealthController, CatalogController],
   providers: [AppService, CatalogService],

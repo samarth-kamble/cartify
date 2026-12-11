@@ -5,13 +5,16 @@ import {
   Get,
   Headers,
   Param,
+  Patch,
   Post,
   Query,
 } from '@nestjs/common';
 import { CatalogService } from './catalog.service';
+import { AttachMediaDto } from './dto/attach-media.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { ListProductsQueryDto } from './dto/list-products-query.dto';
+import { PresignUploadDto } from './dto/presign-upload.dto';
 
 @Controller('catalog')
 export class CatalogController {
@@ -46,5 +49,28 @@ export class CatalogController {
   @Get('products/:id')
   getProductById(@Param('id') id: string) {
     return this.catalogService.getProductById(id);
+  }
+
+  @Post('uploads/presign')
+  presignUpload(
+    @Headers('x-user-id') userId: string | undefined,
+    @Body() dto: PresignUploadDto,
+  ) {
+    if (!userId) {
+      throw new BadRequestException('Missing x-user-id header');
+    }
+    return this.catalogService.presignUpload(userId, dto);
+  }
+
+  @Patch('products/:id/media')
+  attachMedia(
+    @Headers('x-user-id') userId: string | undefined,
+    @Param('id') id: string,
+    @Body() dto: AttachMediaDto,
+  ) {
+    if (!userId) {
+      throw new BadRequestException('Missing x-user-id header');
+    }
+    return this.catalogService.attachMedia(userId, id, dto);
   }
 }

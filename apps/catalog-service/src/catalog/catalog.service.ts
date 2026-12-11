@@ -6,9 +6,12 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../prisma/prisma.service';
+import { StorageService } from '../storage/storage.service';
+import { AttachMediaDto } from './dto/attach-media.dto';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { CreateProductDto } from './dto/create-product.dto';
 import { ListProductsQueryDto } from './dto/list-products-query.dto';
+import { PresignUploadDto } from './dto/presign-upload.dto';
 
 @Injectable()
 export class CatalogService {
@@ -16,6 +19,7 @@ export class CatalogService {
 
   constructor(
     private readonly prisma: PrismaService,
+    private readonly storage: StorageService,
     config: ConfigService,
   ) {
     this.userVendorUrl = config.get<string>(
@@ -113,6 +117,32 @@ export class CatalogService {
       throw new NotFoundException('Product not found');
     }
     return product;
+  }
+
+  async presignUpload(userId: string, dto: PresignUploadDto) {
+    const vendor = await this.verifyApprovedVendor(userId);
+    return this.storage.createPresignedUploadUrl(
+      vendor.id,
+      dto.kind,
+      dto.fileName,
+      dto.contentType,
+    );
+  }
+
+  async attachMedia(userId: string, productId: string, dto: AttachMediaDto) {
+    const vendor = await this.verifyApprovedVendor(userId);
+    const product = await this.getProductById(productId);
+
+    if (String(product.vendorId) !== vendor.id) {
+      throw new ForbiddenException('You do not own this product');
+    }
+
+    return this.prisma.db.orm.public.Product.where({ id: productId }).update({
+      ...(dto.imageKey !== undefined ? { imageKey: dto.imageKey } : {}),
+      ...(dto.digitalAssetKey !== undefined
+        ? { digitalAssetKey: dto.digitalAssetKey }
+        : {}),
+    });
   }
 
   private async verifyApprovedVendor(

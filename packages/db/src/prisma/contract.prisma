@@ -68,10 +68,12 @@ model Product {
   type         ProductType
   priceCents   Int
   currency     String             @default("USD")
-  sku          String?
-  weightGrams  Int?
-  maxDownloads Int?
-  isActive     Boolean            @default(true)
+  sku             String?
+  weightGrams     Int?
+  maxDownloads    Int?
+  imageKey        String?
+  digitalAssetKey String?
+  isActive        Boolean            @default(true)
   createdAt    DateTime           @default(now()) @onCreate(now())
   updatedAt    temporal.UpdatedAt
 

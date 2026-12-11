@@ -5,6 +5,7 @@ import {
   Get,
   HttpException,
   Param,
+  Patch,
   Post,
   Req,
   Res,
@@ -83,8 +84,31 @@ export class CatalogProxyController {
     return this.forward('GET', `/catalog/products/${id}`, req, res);
   }
 
+  @Post('uploads/presign')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.VENDOR)
+  presignUpload(
+    @Body() body: unknown,
+    @Req() req: MaybeAuthedRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.forward('POST', '/catalog/uploads/presign', req, res, body);
+  }
+
+  @Patch('products/:id/media')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.VENDOR)
+  attachMedia(
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Req() req: MaybeAuthedRequest,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    return this.forward('PATCH', `/catalog/products/${id}/media`, req, res, body);
+  }
+
   private async forward(
-    method: 'GET' | 'POST',
+    method: 'GET' | 'POST' | 'PATCH',
     path: string,
     req: MaybeAuthedRequest,
     res: Response,

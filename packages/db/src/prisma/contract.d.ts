@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'027cf4ab5f4ddf1f50d84cb7f12d3b5adcda87748f10ab2258c235ffaa6646ee'>;
+  StorageHashBase<'d0ca9371d54b174e6126b00a6f4748688fc54f2d28237d52e1e7def613e00d25'>;
 export type ExecutionHash =
   ExecutionHashBase<'1b4e43ff33fcababbc9e8036aab8b847493b9f803220acec77c0d7fb9c65244d'>;
 export type ProfileHash =
@@ -362,7 +362,9 @@ export namespace Models {
     createdAt: FieldOutputTypes['public']['Product']['createdAt'];
     currency: FieldOutputTypes['public']['Product']['currency'];
     description: FieldOutputTypes['public']['Product']['description'];
+    digitalAssetKey: FieldOutputTypes['public']['Product']['digitalAssetKey'];
     id: FieldOutputTypes['public']['Product']['id'];
+    imageKey: FieldOutputTypes['public']['Product']['imageKey'];
     isActive: FieldOutputTypes['public']['Product']['isActive'];
     maxDownloads: FieldOutputTypes['public']['Product']['maxDownloads'];
     priceCents: FieldOutputTypes['public']['Product']['priceCents'];
@@ -502,10 +504,22 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly digitalAssetKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly id: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly imageKey: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly isActive: {
@@ -860,8 +874,16 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly digitalAssetKey: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly imageKey: {
+                readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly isActive: {
@@ -931,7 +953,9 @@ type ContractBase = Omit<
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly currency: { readonly column: 'currency' };
                 readonly description: { readonly column: 'description' };
+                readonly digitalAssetKey: { readonly column: 'digitalAssetKey' };
                 readonly id: { readonly column: 'id' };
+                readonly imageKey: { readonly column: 'imageKey' };
                 readonly isActive: { readonly column: 'isActive' };
                 readonly maxDownloads: { readonly column: 'maxDownloads' };
                 readonly priceCents: { readonly column: 'priceCents' };

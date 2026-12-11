@@ -194,8 +194,22 @@
                   "kind": "scalar"
                 }
               },
+              "digitalAssetKey": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "imageKey": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -313,8 +327,14 @@
                 "description": {
                   "column": "description"
                 },
+                "digitalAssetKey": {
+                  "column": "digitalAssetKey"
+                },
                 "id": {
                   "column": "id"
+                },
+                "imageKey": {
+                  "column": "imageKey"
                 },
                 "isActive": {
                   "column": "isActive"
@@ -682,10 +702,20 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "digitalAssetKey": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
+                },
+                "imageKey": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 },
                 "isActive": {
                   "codecId": "pg/bool@1",
@@ -1019,7 +1049,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "027cf4ab5f4ddf1f50d84cb7f12d3b5adcda87748f10ab2258c235ffaa6646ee"
+    "storageHash": "d0ca9371d54b174e6126b00a6f4748688fc54f2d28237d52e1e7def613e00d25"
   },
   "execution": {
     "executionHash": "1b4e43ff33fcababbc9e8036aab8b847493b9f803220acec77c0d7fb9c65244d",
