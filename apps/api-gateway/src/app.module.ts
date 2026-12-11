@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
+import { CatalogProxyController } from './catalog/catalog-proxy.controller';
 import { CorrelationIdMiddleware } from './common/middleware/correlation-id.middleware';
 import { GatewayController } from './gateway/gateway.controller';
 import { HealthController } from './health/health.controller';
@@ -21,6 +22,7 @@ import { VendorProxyController } from './vendors/vendor-proxy.controller';
     HealthController,
     GatewayController,
     VendorProxyController,
+    CatalogProxyController,
   ],
   providers: [AppService],
 })

@@ -13,6 +13,11 @@ enum VendorStatus {
   SUSPENDED
 }
 
+enum ProductType {
+  PHYSICAL
+  DIGITAL
+}
+
 model User {
   id           String             @id @onCreate(uuid())
   email        String             @unique
@@ -39,4 +44,36 @@ model VendorProfile {
   updatedAt       temporal.UpdatedAt
 
   @@map("vendor_profiles")
+}
+
+model Category {
+  id        String             @id @onCreate(uuid())
+  name      String
+  slug      String             @unique
+  products  Product[]
+  createdAt DateTime           @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+
+  @@map("categories")
+}
+
+model Product {
+  id           String             @id @onCreate(uuid())
+  vendorId     String
+  category     Category           @relation(fields: [categoryId], references: [id])
+  categoryId   String
+  title        String
+  slug         String             @unique
+  description  String?
+  type         ProductType
+  priceCents   Int
+  currency     String             @default("USD")
+  sku          String?
+  weightGrams  Int?
+  maxDownloads Int?
+  isActive     Boolean            @default(true)
+  createdAt    DateTime           @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+
+  @@map("products")
 }
