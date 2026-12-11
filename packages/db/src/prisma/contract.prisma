@@ -79,3 +79,16 @@ model Product {
 
   @@map("products")
 }
+
+model InventoryItem {
+  id           String             @id @onCreate(uuid())
+  productId    String             @unique
+  vendorId     String
+  availableQty Int
+  reservedQty  Int                @default(0)
+  version      Int                @default(1)
+  createdAt    DateTime           @default(now()) @onCreate(now())
+  updatedAt    temporal.UpdatedAt
+
+  @@map("inventory_items")
+}

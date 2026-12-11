@@ -7,6 +7,7 @@ import { CatalogProxyController } from './catalog/catalog-proxy.controller';
 import { CorrelationIdMiddleware } from './common/middleware/correlation-id.middleware';
 import { GatewayController } from './gateway/gateway.controller';
 import { HealthController } from './health/health.controller';
+import { InventoryProxyController } from './inventory/inventory-proxy.controller';
 import { VendorProxyController } from './vendors/vendor-proxy.controller';
 
 @Module({
@@ -23,6 +24,7 @@ import { VendorProxyController } from './vendors/vendor-proxy.controller';
     GatewayController,
     VendorProxyController,
     CatalogProxyController,
+    InventoryProxyController,
   ],
   providers: [AppService],
 })
